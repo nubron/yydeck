@@ -1,0 +1,30 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-05 오전 12:13:04
+PASS start sys=dark brightness system  Dark=True (expect True) field=system
+PASS start sys=dark brightness light  Dark=False (expect False) field=light
+PASS start sys=dark brightness dark  Dark=True (expect True) field=dark
+PASS start sys=dark brightness missing key  Dark=True (expect True) field=system
+PASS start sys=dark brightness bad value "DARK"  Dark=True (expect True) field=system
+PASS start sys=dark brightness bad value 1  Dark=True (expect True) field=system
+PASS start sys=dark brightness no state.json  Dark=True (expect True) field=system
+PASS start sys=dark brightness broken state.json  Dark=True (expect True) field=system
+PASS start sys=light brightness system  Dark=False (expect False) field=system
+PASS start sys=light brightness light  Dark=False (expect False) field=light
+PASS start sys=light brightness dark  Dark=True (expect True) field=dark
+PASS start sys=light brightness missing key  Dark=False (expect False) field=system
+PASS start sys=light brightness bad value "DARK"  Dark=False (expect False) field=system
+PASS start sys=light brightness bad value 1  Dark=False (expect False) field=system
+PASS start sys=light brightness no state.json  Dark=False (expect False) field=system
+PASS start sys=light brightness broken state.json  Dark=False (expect False) field=system
+menu: 계절 자동 / ─ / 봄 / 여름 / 가을 / 겨울 / ─ / [✓기본] / ─ / [✓Windows 따라가기] / 밝게 / 어둡게 / ─ / [✓장식 표시] / 
+PASS menu initial ✓  계절 자동 / ─ / 봄 / 여름 / 가을 / 겨울 / ─ / [✓기본] / ─ / [✓Windows 따라가기] / 밝게 / 어둡게 / ─ / [✓장식 표시] / 
+PASS menu order  계절 자동|─|봄|여름|가을|겨울|─|기본|─|Windows 따라가기|밝게|어둡게|─|장식 표시
+PASS click 어둡게  state=dark Dark=True menu 계절 자동 / ─ / 봄 / 여름 / 가을 / 겨울 / ─ / [✓기본] / ─ / Windows 따라가기 / 밝게 / [✓어둡게] / ─ / [✓장식 표시] / 
+PASS click 밝게  state=light Dark=False menu 계절 자동 / ─ / 봄 / 여름 / 가을 / 겨울 / ─ / [✓기본] / ─ / Windows 따라가기 / [✓밝게] / 어둡게 / ─ / [✓장식 표시] / 
+PASS click Windows 따라가기  state=system Dark=False menu 계절 자동 / ─ / 봄 / 여름 / 가을 / 겨울 / ─ / [✓기본] / ─ / [✓Windows 따라가기] / 밝게 / 어둡게 / ─ / [✓장식 표시] / 
+PASS system: Windows→dark follows  Dark=True
+PASS light fixed: Windows dark ignored  Dark=False
+PASS dark fixed: Windows light ignored  Dark=True
+PASS dark fixed: theme change keeps dark  Dark=True
+PASS state keeps other keys  {"opacity":100,"topMost":true,"calendarOpen":true,"calendarView":"week","theme":"auto","decor":true,"brightness":"dark","x":-6000,"y":100}
+PASS 26 / FAIL 0
+RESULT PASS

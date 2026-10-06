@@ -1,0 +1,96 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-05 오전 12:13:04
+rows: 점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+== 클릭(임계값 미만) ==
+DragSize {Width=4, Height=4}
+PASS press on row -> Press set, not dragging, list captured  press {X=150,Y=70} capture True
+PASS move inside DragSize -> not dragging  
+PASS small move + release = click: row selected, nothing moved  sel 2 rows 점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS checkbox press -> toggled, no Press  점심 · 팀 점심 ; 14:00 회의 자료 ; 주간 보고 [R] ; 보고서 초안 [done] ; 메모 정리 [done] ; 
+PASS checkbox press then move to calendar -> not dragging  
+PASS checkbox press: nothing moved  14:00 회의 자료|False ; 보고서 초안|True ; 점심 · 팀 점심|False ; 메모 정리|True ; 
+PASS ✕ press -> no Press  
+PASS ✕ press then move to calendar -> not dragging  
+PASS ✕ press: deleted as before, not moved to 10/07  점심 · 팀 점심 ; 14:00 회의 자료 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS double click still edits  
+== 끌기 week ==
+PASS week: target day has no mark before  mark 0
+PASS week: move beyond DragSize -> dragging  
+PASS week: over non-cell -> no target  target 
+PASS week: over cell -> target highlight  target 2026-10-08 오전 12:00:00
+PASS week: cursor is move (SizeAll)  cursor [Cursor: SizeAll]
+PASS week: list not frozen while dragging (WS_VISIBLE kept, never frozen in DragMove)  visible True moves 3 frozenSeen False
+PASS week: list did not auto-scroll / reselect while dragging  top 0 sel 2
+PASS week: drop -> not dragging, target cleared, capture released  
+PASS week: moved to 10-08 (memory + file)  file to 메모 정리|False ;  rows 점심 · 팀 점심 ; 14:00 회의 자료 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS week: stays on original date  10월 5일 월요일 | 할 일 4개 · 완료 1
+PASS week: calendar mark updated immediately  mark 1
+PASS week: done item keeps done  메모 정리|False ; 보고서 초안|True ; 
+== 끌기 취소 ==
+PASS outside: dragging, no target  
+PASS drop outside calendar -> nothing changes  점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS drop inside list -> nothing changes  
+PASS before Esc: target set  
+PASS Esc -> drag cancelled, target cleared, capture released  dragging False
+PASS after Esc: moving again does not restart drag  
+PASS after Esc: release on cell moves nothing  점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS same date: highlighted  
+PASS same date -> nothing happens (file untouched)  
+PASS past date allowed (10/04)  메모 정리|False ; 
+== 반복 이번만 옮기기 ==
+PASS repeat checked done today  점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 보고서 초안 [done] ; 주간 보고 [R] [done] ; 
+PASS repeat: hidden on original date  점심 · 팀 점심 ; 14:00 회의 자료 ; 메모 정리 ; 보고서 초안 [done] ; 
+PASS repeat: skip has 10/05 (file)  skip 2026-10-05
+PASS repeat: plain done item on 10/07 (file)  주간 보고|True ; 
+PASS repeat: 10/07 shows non-repeat item  주간 보고 [done] ; 
+PASS repeat: next occurrence 10/12 still there  주간 보고 [R] ; 
+PASS repeat undone -> plain undone on 10/09 (after existing)  금요일 일|False ; 주간 보고|False ; 
+PASS postpone unchanged: done item -> next day undone  보고서 초안|False ; 
+== 끌기 month ==
+PASS month: target day has no mark before  mark 0
+PASS month: move beyond DragSize -> dragging  
+PASS month: over non-cell -> no target  target 
+PASS month: over cell -> target highlight  target 2026-10-21 오전 12:00:00
+PASS month: cursor is move (SizeAll)  cursor [Cursor: SizeAll]
+PASS month: list not frozen while dragging (WS_VISIBLE kept, never frozen in DragMove)  visible True moves 3 frozenSeen False
+PASS month: list did not auto-scroll / reselect while dragging  top 0 sel 2
+PASS month: drop -> not dragging, target cleared, capture released  
+PASS month: moved to 10-21 (memory + file)  file to 메모 정리|False ;  rows 점심 · 팀 점심 ; 14:00 회의 자료 ; 주간 보고 [R] ; 보고서 초안 [done] ; 
+PASS month: stays on original date  10월 5일 월요일 | 할 일 4개 · 완료 1
+PASS month: calendar mark updated immediately  mark 1
+PASS month: done item keeps done  메모 정리|False ; 보고서 초안|True ; 
+== 검색 중 ==
+PASS searching with result  items 1
+PASS search: press on result -> no Press  
+PASS search: no drag, no target  
+PASS search: nothing moved  
+PASS search: StartPick does nothing  
+== 우클릭 [다른 날로 옮기기] ==
+PASS menu: [다른 날로 옮기기] right after [내일로 미루기]  post 1 move 2
+PASS pick mode: card shows hint, holiday hidden  10월 5일 월요일 | 옮길 날짜를 고르세요 · Esc 취소
+PASS pick mode: item selected  
+PASS pick: date click -> moved to 10/08, mode ends, stays 10/05  10월 5일 월요일 | 할 일 4개 · 완료 1 | file 메모 정리|False ; 
+PASS pick: mark updated  
+PASS pick: holiday shown again  
+PASS pick: Esc cancels  10월 5일 월요일 | 할 일 5개 · 완료 1
+PASS after Esc: date click is normal selection  sel 10-06
+PASS pick: click on list cancels  10월 5일 월요일 | 할 일 5개 · 완료 1
+PASS pick: ▶ keeps mode, shows next week  10월 12일 월요일 | 옮길 날짜를 고르세요 · Esc 취소
+PASS pick after ▶: moved to 10/14 (done kept), back on 10/05  sel 10-05 file 보고서 초안|True ; 
+PASS pick: same date -> nothing, mode ends  
+PASS pick repeat: skip 10/05 + plain item 10/06  2026-10-05 / 주간 보고|False ; 
+PASS folded: drop target none (calendar hidden)  
+PASS pick: folded calendar opens  open True
+PASS pick after unfold: moved  메모 정리|False ; 
+PASS StartSearch ends pick mode  
+  drag state: top 0 press {X=150,Y=70} dragging True target 2026-10-08 오전 12:00:00 p {X=150,Y=70} cell {X=203,Y=-71}
+shot drag-week-light crop {X=0,Y=34,Width=354,Height=323} | 10월 5일 월요일 | 할 일 5개 · 완료 1
+  drag state: top 0 press {X=150,Y=70} dragging True target 2026-10-15 오전 12:00:00 p {X=150,Y=70} cell {X=203,Y=-167}
+shot drag-month-light crop {X=0,Y=34,Width=354,Height=483} | 10월 5일 월요일 | 할 일 5개 · 완료 1
+shot pick-light crop {X=0,Y=34,Width=354,Height=323} | 10월 5일 월요일 | 옮길 날짜를 고르세요 · Esc 취소
+  drag state: top 0 press {X=150,Y=70} dragging True target 2026-10-08 오전 12:00:00 p {X=150,Y=70} cell {X=203,Y=-71}
+shot drag-week-dark crop {X=0,Y=34,Width=354,Height=323} | 10월 5일 월요일 | 할 일 5개 · 완료 1
+  drag state: top 0 press {X=150,Y=70} dragging True target 2026-10-15 오전 12:00:00 p {X=150,Y=70} cell {X=203,Y=-167}
+shot drag-month-dark crop {X=0,Y=34,Width=354,Height=483} | 10월 5일 월요일 | 할 일 5개 · 완료 1
+shot pick-dark crop {X=0,Y=34,Width=354,Height=323} | 10월 5일 월요일 | 옮길 날짜를 고르세요 · Esc 취소
+PASS 74 / FAIL 0
+RESULT PASS

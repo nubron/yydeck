@@ -1,0 +1,102 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-05 오전 12:03:51
+SPI_GETLISTBOXSMOOTHSCROLLING = 1
+cloaked 1
+list client {Width=314, Height=112} itemHeight 28 PictureAt {X=187,Y=28}
+picture spring light 84x84 ink x 5..83 y 3..83  edge px top 0 bottom 14 left 0 right 1
+picture spring dark  84x84 ink x 5..83 y 3..83  edge px top 0 bottom 14 left 0 right 1
+picture summer light 84x84 ink x 1..82 y 3..83  edge px top 0 bottom 18 left 0 right 0
+picture summer dark  84x84 ink x 1..82 y 3..83  edge px top 0 bottom 18 left 0 right 0
+picture autumn light 84x84 ink x 2..75 y 4..80  edge px top 0 bottom 0 left 0 right 0
+picture autumn dark  84x84 ink x 2..75 y 4..80  edge px top 0 bottom 0 left 0 right 0
+picture xmas   light 84x84 ink x 7..78 y 1..83  edge px top 0 bottom 13 left 0 right 0
+picture xmas   dark  84x84 ink x 7..78 y 1..83  edge px top 0 bottom 13 left 0 right 0
+picture ski    light 84x84 ink x 2..82 y 7..77  edge px top 0 bottom 0 left 0 right 0
+picture ski    dark  84x84 ink x 2..82 y 7..77  edge px top 0 bottom 0 left 0 right 0
+theme summer light 07-15  picture {Width=84, Height=84} at {X=187,Y=28} bottom 112 / client 112 fits
+  ref capture 297x112 distinct colors 272
+scroll paths summer-light (items 9)
+  wheel down                         top 0->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  wheel down                         top 3->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  wheel up                           top 5->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_TOP                     top 2->0 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_LINEDOWN                top 0->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_PAGEDOWN                top 1->4 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_LINEUP                  top 4->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 0            top 3->0 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 1            top 0->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 2            top 1->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 3            top 2->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 4            top 3->4 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 5            top 4->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBPOSITION 2         top 5->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_ENDSCROLL               top 2->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_BOTTOM                  top 2->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  TopIndex = 1                       top 5->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key HOME                           top 1->0 sel  0  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  2  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  3  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->1 sel  4  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 1->2 sel  5  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 2->3 sel  6  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key END                            top 3->5 sel  8  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key PRIOR                          top 5->5 sel  5  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 5->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectTodo(last) (수정 저장 후)         top 5->5 sel  8  nestedPaint  2 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  add item (AddSchedule)             top 5->0 sel -1  nestedPaint  0 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectTodo(added)                  top 0->6 sel  9  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 6->6 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  checkbox click at bottom (Toggle)  top 6->6 sel -1  nestedPaint  2 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  drag below list (auto scroll)      top 6->2 sel  3  nestedPaint 35 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 2->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+theme winter dark 01-15  picture {Width=84, Height=84} at {X=187,Y=28} bottom 112 / client 112 fits
+  ref capture 297x112 distinct colors 296
+scroll paths ski-dark (items 9)
+  wheel down                         top 0->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  wheel down                         top 3->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  wheel up                           top 5->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_TOP                     top 2->0 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_LINEDOWN                top 0->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_PAGEDOWN                top 1->4 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_LINEUP                  top 4->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 0            top 3->0 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 1            top 0->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 2            top 1->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 3            top 2->3 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 4            top 3->4 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBTRACK 5            top 4->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_THUMBPOSITION 2         top 5->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_ENDSCROLL               top 2->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  vscroll SB_BOTTOM                  top 2->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  TopIndex = 1                       top 5->1 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key HOME                           top 1->0 sel  0  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  2  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->0 sel  3  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 0->1 sel  4  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 1->2 sel  5  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key DOWN                           top 2->3 sel  6  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key END                            top 3->5 sel  8  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  key PRIOR                          top 5->5 sel  5  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 5->5 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectTodo(last) (수정 저장 후)         top 5->5 sel  8  nestedPaint  2 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  add item (AddSchedule)             top 5->0 sel -1  nestedPaint  0 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectTodo(added)                  top 0->6 sel  9  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 6->6 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  checkbox click at bottom (Toggle)  top 6->6 sel -1  nestedPaint  2 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  drag below list (auto scroll)      top 6->2 sel  3  nestedPaint 38 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+  SelectedIndex = -1                 top 2->2 sel -1  nestedPaint  1 (bad  0, max diff     0)  afterReturn diff     0  settled diff     0  stale     0  OK
+theme summer light 07-15  picture {Width=84, Height=84} at {X=187,Y=28} bottom 112 / client 112 fits
+hover summer-light
+  move onto row 1            hoverRow -1  WM_ERASEBKGND 1 (clip 0,28-297,56)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  move onto [x] of row 1     hoverRow -1  WM_ERASEBKGND 1 (clip 0,28-297,56)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  move onto row 2            hoverRow -1  WM_ERASEBKGND 1 (clip 0,56-297,84)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  mouse leave                hoverRow -1  WM_ERASEBKGND 0 (clip -)  rows erased 0  rows drawn 0  rows seen blank before redraw 0  OK
+theme default light 07-15  picture none
+hover default-light
+  move onto row 1            hoverRow -1  WM_ERASEBKGND 1 (clip 0,28-297,56)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  move onto [x] of row 1     hoverRow -1  WM_ERASEBKGND 1 (clip 0,28-297,56)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  move onto row 2            hoverRow -1  WM_ERASEBKGND 1 (clip 0,56-297,84)  rows erased 0  rows drawn 3  rows seen blank before redraw 0  OK
+  mouse leave                hoverRow -1  WM_ERASEBKGND 0 (clip -)  rows erased 0  rows drawn 0  rows seen blank before redraw 0  OK
+paint/print messages to list during captures: 0 (captures did not repaint)
+RESULT PASS

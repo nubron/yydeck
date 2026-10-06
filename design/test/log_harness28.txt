@@ -1,0 +1,27 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-04 오후 11:38:54
+screens 2  primary WorkingArea {X=0,Y=0,Width=1920,Height=1032}  mid 516
+heights: closed 254  week 569  month 729
+PASS (a) upper half collapse  start Top=50 -> Top=50 Bottom=304 H=254
+PASS (a) upper half expand  -> Top=50 Bottom=619 H=569
+PASS (f) state.json x,y after (a)  saved {X=40,Y=50} Location {X=40,Y=50}
+PASS (b) lower half collapse  start Bottom=1032 -> Top=778 Bottom=1032 H=254
+PASS (f) state.json x,y after (b) collapse  saved {X=40,Y=778} Location {X=40,Y=778}
+PASS (b) lower half expand  -> Top=463 Bottom=1032 H=569
+PASS (b) lower half week->month  -> Top=303 Bottom=1032 H=729
+PASS (b) lower half month->week  -> Top=463 Bottom=1032 H=569
+PASS (f) state.json x,y after (b)  saved {X=40,Y=463} Location {X=40,Y=463}
+overflow config: extra 4 buttons, row step 70, closed 324, cal(month) 475, target 320
+PASS (c/d) overflow setup feasible  Hc=324 He=799 wa.Height=1032
+PASS (c) lower half expand overflow -> inside  start Top=354 Bottom=678 (bottom-anchored Top would be -121) -> Top=0 Bottom=799 H=799
+PASS (c) collapse again (now upper half) keeps Top  -> Top=0 Bottom=324 H=324
+PASS (d) upper half expand overflow -> inside  start Top=353 (top-anchored Bottom would be 1152) -> Top=233 Bottom=1032 H=799
+PASS (e) 10x toggle upper  start {X=40,Y=50} end {X=40,Y=50} distinct positions 2  Top=50 Bottom=619 H=569
+PASS (f) state.json x,y after (e) upper  saved {X=40,Y=50}
+PASS (e) 10x toggle lower-edge  start {X=40,Y=463} end {X=40,Y=463} distinct positions 2  Top=463 Bottom=1032 H=569
+PASS (f) state.json x,y after (e) lower-edge  saved {X=40,Y=463}
+PASS (e) 10x toggle lower-mid(Bottom-100)  start {X=40,Y=363} end {X=40,Y=363} distinct positions 2  Top=363 Bottom=932 H=569
+PASS (f) state.json x,y after (e) lower-mid(Bottom-100)  saved {X=40,Y=363}
+PASS startup restore lower half (open)  saved {X=40,Y=463} Location {X=40,Y=463} Top=463 Bottom=1032 H=569
+PASS startup restore lower half (closed)  saved {X=40,Y=778} Location {X=40,Y=778} Top=778 Bottom=1032 H=254
+PASS 21 / FAIL 0
+RESULT PASS

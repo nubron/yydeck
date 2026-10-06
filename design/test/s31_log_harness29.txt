@@ -1,0 +1,13 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-04 오후 11:56:32
+PASS no hotkey members  
+PASS start: window visible, tray hidden (no balloon flash)  Visible=True tray.Visible=False
+PASS start +0.5s: tray still hidden  Visible=True tray.Visible=False
+PASS [–] tooltip  "트레이로 최소화"
+PASS [–] click -> hidden to tray  Visible=False tray.Visible=True
+PASS tray menu has [열기]  
+PASS tray [열기] -> restored  Visible=True tray.Visible=False
+PASS context menu item text  "트레이로 최소화"
+PASS menu [트레이로 최소화] -> hidden to tray  Visible=False tray.Visible=True
+PASS ShowDeck -> restored  Visible=True tray.Visible=False
+PASS 10 / FAIL 0
+RESULT PASS

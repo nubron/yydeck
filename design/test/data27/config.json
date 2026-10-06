@@ -1,0 +1,118 @@
+{
+  "columns": 4,
+  "buttonSize": 80,
+  "buttons": [
+    {
+      "label": "메모장",
+      "actions": [
+        {
+          "type": "open",
+          "target": "notepad.exe"
+        }
+      ]
+    },
+    {
+      "label": "다운로드",
+      "actions": [
+        {
+          "type": "open",
+          "target": "%USERPROFILE%\\Downloads"
+        }
+      ]
+    },
+    {
+      "label": "메일",
+      "actions": [
+        {
+          "type": "open",
+          "target": "https://www.google.com"
+        }
+      ]
+    },
+    {
+      "label": "전체선택\n복사",
+      "actions": [
+        {
+          "type": "keys",
+          "keys": "^a^c"
+        }
+      ]
+    },
+    {
+      "label": "메일 인사말",
+      "actions": [
+        {
+          "type": "text",
+          "text": "안녕하세요. \nB/O 업무혁신팀 김유연입니다.\n\n\n문의사항 있으신 경우 편하게 연락바랍니다.\n감사합니다."
+        }
+      ]
+    },
+    {
+      "label": "도구",
+      "buttons": [
+        {
+          "label": "계산기",
+          "actions": [
+            {
+              "type": "open",
+              "target": "calc.exe"
+            }
+          ]
+        },
+        {
+          "label": "작업관리자",
+          "actions": [
+            {
+              "type": "keys",
+              "keys": "^+{ESC}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "회의실 \n예약",
+      "actions": [
+        {
+          "type": "open",
+          "target": "https://www.google.com/webhp?hl=ko&sa=X&ved=2ahUKEwjWv9Xcw5-XAxV-hq8BHS-pCiQQPHoECAYQBA"
+        }
+      ]
+    },
+    {
+      "label": "포트폴리오",
+      "actions": [
+        {
+          "type": "open",
+          "target": "C:\\Users\\roqjt\\Desktop\\이력서\\포트폴리오.pptx"
+        }
+      ]
+    },
+    {
+      "label": "출근 셋팅",
+      "actions": [
+        {
+          "type": "open",
+          "target": "https://explore.microsoft.com/ko-kr/edge/update/154?ep=2334&es=389&form=MT01GJ&pro=wk&channel=stable&version=154.0.4258.53&sg=0&D=1&ptt=2&cs=2432314395"
+        },
+        {
+          "type": "open",
+          "target": "C:\\Users\\roqjt\\Desktop\\0.최종체크리스트 (파티움홀)_0912 수정.xlsx"
+        },
+        {
+          "type": "open",
+          "target": "C:\\Users\\roqjt\\Desktop\\임대차 계약관계 확인서.docx"
+        }
+      ]
+    },
+    {
+      "label": "작업 중 엑셀파일",
+      "actions": [
+        {
+          "type": "open",
+          "target": "C:\\Users\\roqjt\\Desktop\\ㅛ.xlsx"
+        }
+      ]
+    }
+  ]
+}

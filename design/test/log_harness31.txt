@@ -1,0 +1,89 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-04 오후 11:56:32
+== 진입·종료 ==
+normal: 10월 4일 일요일 | 할 일 3개 · 완료 1 | items 3 | lunchButton=True pasteButton=True repeatButton=True addButton=True | searchBox False hideHoliday False | hint null | input '' bounds {X=8,Y=6,Width=148,Height=16}
+PASS menu has [일정 검색]  
+before entry: editing=True meal=1 newRule=daily input '14:00 회의 자료 정리'
+PASS menu entry -> searching  일정 검색 | 모든 날짜
+PASS entry cancels edit/meal/repeat  editing=False meal=0 newRule= input ''
+PASS entry opens folded calendar  calendarOpen=True
+PASS entry: card title 일정 검색 · 모든 날짜  일정 검색 | 모든 날짜
+PASS entry: empty hint  items 0 hint 찾을 글자를 입력하세요 / Enter 그 날짜로 이동 · Esc 닫기
+PASS entry: input line buttons off  lunchButton=False pasteButton=False repeatButton=False addButton=False 
+PASS entry: search box look, holiday hidden  
+PASS entry: input leaves room for magnifier and ✕  bounds {X=25,Y=6,Width=117,Height=16}
+PASS Esc -> search ends  
+PASS Esc -> normal restored  10월 4일 일요일 | 할 일 3개 · 완료 1 | items 3 | lunchButton=True pasteButton=True repeatButton=True addButton=True | searchBox False hideHoliday False | hint null | input '' bounds {X=8,Y=6,Width=148,Height=16}
+PASS Ctrl+F -> searching  일정 검색 | 모든 날짜
+PASS Ctrl+F again -> select all  sel 0+2 of 2
+PASS ✕ -> search ends  
+PASS ✕ -> normal restored  10월 4일 일요일 | 할 일 3개 · 완료 1 | items 3 | lunchButton=True pasteButton=True repeatButton=True addButton=True | searchBox False hideHoliday False | hint null | input '' bounds {X=8,Y=6,Width=148,Height=16}
+PASS ✕ -> input bounds back  {X=8,Y=6,Width=148,Height=16}
+== 결과 '회의' ==
+rows: 10/04 14:00 회의 자료 정리 ; 10/05 09:00 팀 회의 ; 10/07 08:30 B/O 주간회의 613-1호 [R] ; 10/08 14:00 MPIS 회의 (702-1호) ; 10/12 임원 회의 [R] ; 10/02 14:00 회의 준비 자료 공유 [done] [past] [split] ; 09/28 10:00 분기 회의 [past] ; 09/21 팀장 회의 [R] [past] ; 09/10 주간 회의 정리 [past] ; 
+PASS order: future near-first, split, past recent-first  
+     expect 10/04 14:00 회의 자료 정리 ; 10/05 09:00 팀 회의 ; 10/07 08:30 B/O 주간회의 613-1호 [R] ; 10/08 14:00 MPIS 회의 (702-1호) ; 10/12 임원 회의 [R] ; 10/02 14:00 회의 준비 자료 공유 [done] [past] [split] ; 09/28 10:00 분기 회의 [past] ; 09/21 팀장 회의 [R] [past] ; 09/10 주간 회의 정리 [past] ; 
+PASS repeat one line each (r1, r2, r3)  
+PASS holiday-hidden repeat moves to next visible date (임원 회의 10/12)  
+PASS ended repeat on past side at last date (팀장 회의 09/21)  
+PASS done included (strike)  
+PASS first result selected  sel 0
+PASS card sub N개  일정 검색 | 9개
+PASS hint hidden with results  
+PASS 5+ results scroll (WS_VSCROLL)  
+PASS list height unchanged (4 rows)  h 112
+PASS today badge drawn in accent, others not  accent px row0 50 row1 0
+== 띄어쓰기·대소문자 ==
+'주간 회의': 10/07 08:30 B/O 주간회의 613-1호 [R] ; 09/10 주간 회의 정리 [past] [split] ; 
+'주간회의': 10/07 08:30 B/O 주간회의 613-1호 [R] ; 09/10 주간 회의 정리 [past] [split] ; 
+PASS '주간 회의' finds 주간회의 and 주간 회의  
+PASS '주간회의' finds both too  
+PASS lower 'mpis' finds MPIS  10/08 14:00 MPIS 회의 (702-1호) ; 
+PASS 'Mp Is' finds MPIS  10/08 14:00 MPIS 회의 (702-1호) ; 
+PASS 'b/o' finds repeat B/O  10/07 08:30 B/O 주간회의 613-1호 [R] ; 
+PASS spaces only = empty search  일정 검색 | 모든 날짜
+== 강조 범위(원문 위치) ==
+PASS range '08:30 B/O 주간회의 613-1호' / '주간 회의'  [주간회의@10] (expect [주간회의@10])
+PASS range '주간 회의 정리' / '주간회의'  [주간 회의@0] (expect [주간 회의@0])
+PASS range '주간  회의' / '간회'  [간  회@1] (expect [간  회@1])
+PASS range 'A  b C' / 'bc'  [b C@3] (expect [b C@3])
+PASS range '회의 회 의' / '회의'  [회의@0][회 의@3] (expect [회의@0][회 의@3])
+PASS range '14:00 MPIS 회의' / 'mpis'  [MPIS@6] (expect [MPIS@6])
+PASS range '점심 · 팀 점심' / '점심'  [점심@0][점심@7] (expect [점심@0][점심@7])
+PASS range '없음' / '회의'   (expect )
+== 선택 이동·Enter·클릭 ==
+PASS ↓ -> 1  sel 1
+PASS ↓ clamps at last, scrolled into view  sel 8 top 5
+PASS ↑ -> previous  sel 7
+PASS ↑ clamps at 0, scrolled to top  sel 0 top 0
+PASS single click selects only  sel 2 searching True
+PASS Enter -> go to 10/08, select MPIS, search ends  date 10/08 selected 14:00 MPIS 회의 (702-1호) | 10월 8일 목요일 | 할 일 1개 · 완료 0
+PASS after Enter: input empty, buttons on  lunchButton=True pasteButton=True repeatButton=True addButton=True 
+PASS Enter on repeat -> next date 10/07, repeat selected  date 10/07 selected 08:30 B/O 주간회의 613-1호
+PASS double click -> go to 09/28, selected, no edit  date 09/28 selected Todo editing False
+== 검색 중 막힌 것 ==
+PASS no check toggle while searching  done True
+PASS no hover ✕ while searching  hoverRow -1
+PASS no delete by row ✕ area  items 9
+PASS Delete does not delete a result  DeleteSelected=False items 9
+PASS right click on result -> no todo menu  menu menu
+PASS input line buttons off  lunchButton=False pasteButton=False repeatButton=False addButton=False 
+== 결과 없음 ==
+PASS no results: 0개 + hint  일정 검색 | 0개 | ‘워크숍’이 들어간 일정이 없습니다 / 완료·지난 일정까지 모두 찾았습니다
+PASS josa 가: '없는회의'  ‘없는회의’가 들어간 일정이 없습니다
+== 달력 날짜 클릭 ==
+PASS calendar date click ends search and shows that day  10월 8일 목요일 | 할 일 1개 · 완료 0 items 1
+PASS schedule.json unchanged by search  
+shot default-light-normal crop {X=0,Y=142,Width=354,Height=215} | 10월 4일 일요일 | 할 일 3개 · 완료 1 | top 0
+shot default-light-entry crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 모든 날짜 | top 0
+shot default-light-result crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 9개 | top 0
+shot default-light-none crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 0개 | top 0
+shot default-dark-normal crop {X=0,Y=142,Width=354,Height=215} | 10월 4일 일요일 | 할 일 3개 · 완료 1 | top 0
+shot default-dark-entry crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 모든 날짜 | top 0
+shot default-dark-result crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 9개 | top 0
+shot default-dark-none crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 0개 | top 0
+shot summer-light-normal crop {X=0,Y=142,Width=354,Height=215} | 10월 4일 일요일 | 할 일 3개 · 완료 1 | top 0
+shot summer-light-entry crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 모든 날짜 | top 0
+shot summer-light-result crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 9개 | top 5
+shot summer-light-none crop {X=0,Y=142,Width=354,Height=215} | 일정 검색 | 0개 | top 0
+PASS 60 / FAIL 0
+RESULT PASS

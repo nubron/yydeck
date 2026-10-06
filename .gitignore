@@ -1,0 +1,7 @@
+backup/
+*.exe
+*.ex
+*.zip
+*.bak
+schedule.json
+state.json

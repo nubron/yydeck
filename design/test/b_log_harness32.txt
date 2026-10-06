@@ -1,0 +1,16 @@
+exe C:\Users\roqjt\Desktop\claude\DEX\design\test\YYDeck_test.exe  2026-10-05 오전 12:03:51
+PASS UpdateMouseHook exists  
+PASS (a) start topMost=on -> mouseHook 0  TopMost=True hook=0
+PASS (f) menu: no reload, has open  reload=False open=True
+PASS (f) buttonMenu: no reload, has open  reload=False open=True
+PASS (c) 20x on->off->on state matches  mismatches 0
+PASS (c) every released hook handle already freed  not freed 0
+PASS (c) USER objects not growing  before 45 after 45
+PASS (d) install failure: no exception, topMost off, hook 0  ex=- TopMost=False hook=0
+PASS (d) app keeps running  Visible=True
+PASS (d) retry on next off -> hook installed  TopMost=False hook=566627015
+PASS (e) close (off) -> field 0, handle freed  hook=0 last=566627015
+PASS (b) start topMost=off -> mouseHook != 0  TopMost=False hook=122817089
+PASS (e) close (started off) -> field 0, handle freed  hook=0
+PASS 13 / FAIL 0
+RESULT PASS

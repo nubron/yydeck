@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DEX 시안 B</title>
+<style>
+:root {
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+  --desk: #C9D2DB;
+  --desk-text: #1B2128;
+  --caption: #F7F5F2;
+  --frame: #D6D2CC;
+  --bg: #F7F5F2;
+  --card: #FFFFFF;
+  --surface: #FFFFFF;
+  --list: #FAF9F7;
+  --menu: #FFFFFF;
+  --input: #FFFFFF;
+  --input-line: #8A867F;
+  --border: #E3DFD9;
+  --border-strong: #C9C4BC;
+  --edge: #CFCAC2;
+  --edge-w: 2px;
+  --text: #1F1D1A;
+  --text-2: #6B665F;
+  --text-3: #B3ADA4;
+  --accent: #C2410C;
+  --accent-text: #C2410C;
+  --on-accent: #FFFFFF;
+  --hover: #F3EFE9;
+  --hover-border: #D6D0C7;
+  --press: #ECE7E0;
+  --on-bg: #FBE9DF;
+  --on-border: #EBB89C;
+  --on-text: #9A3412;
+  --track: #E3DFD9;
+  --thumb: #FFFFFF;
+  --row-sel: #FBE9DF;
+  --sun: #C2410C;
+  --danger: #B42318;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: var(--desk); }
+body {
+  font-family: "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 12px; color: var(--text);
+  width: 900px; padding: 28px; display: flex; gap: 36px; align-items: flex-start;
+  -webkit-font-smoothing: auto;
+}
+.num { font-family: "Segoe UI", "Malgun Gothic", sans-serif; }
+
+/* ---------- 창 ---------- */
+.win {
+  width: 356px; border: 1px solid var(--frame); border-radius: 8px; overflow: hidden;
+  background: var(--bg);
+}
+.cap {
+  height: 26px; background: var(--caption); display: flex; align-items: center;
+  padding-left: 10px; font-size: 12px; color: var(--text);
+}
+.cap .t { flex: 1; }
+.cap .x { width: 40px; height: 26px; display: grid; place-items: center; color: var(--text-2); font-family: "Segoe UI"; font-size: 13px; }
+.client { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+
+/* 도구줄 */
+.toolbar { display: flex; align-items: center; gap: 6px; height: 28px; }
+.tb {
+  height: 28px; padding: 0 9px; border-radius: var(--r-sm);
+  background: var(--surface); border: 1px solid var(--border); border-bottom-color: var(--edge);
+  display: flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12px; color: var(--text);
+}
+.tb .dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid var(--text-3); }
+.tb.on { background: var(--on-bg); border-color: var(--on-border); color: var(--on-text); }
+.tb.on .dot { background: var(--accent); border-color: var(--accent); }
+.tb .chev { font-size: 8px; color: var(--text-2); }
+.slider { flex: 1; display: flex; align-items: center; gap: 6px; padding-left: 4px; }
+.track { position: relative; flex: 1; height: 4px; border-radius: 2px; background: var(--track); }
+.track .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: var(--accent); }
+.track .thumb {
+  position: absolute; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%;
+  background: var(--thumb); border: 3px solid var(--accent);
+}
+.pct { width: 30px; text-align: right; font-size: 11px; color: var(--text-2); }
+
+/* 버튼 격자 */
+.grid { display: grid; grid-template-columns: repeat(4, 80px); gap: 6px; }
+.key {
+  position: relative; width: 80px; height: 80px; border-radius: var(--r-md);
+  background: var(--surface); border: 1px solid var(--border); border-bottom: var(--edge-w) solid var(--edge);
+  display: grid; place-items: center; text-align: center; font-size: 13px; line-height: 17px; color: var(--text);
+  padding: 4px;
+}
+.key.hover { background: var(--hover); border-color: var(--hover-border); }
+.key.press { background: var(--press); color: var(--text-2); border-bottom-width: 1px; padding-top: 5px; }
+.key .fold {
+  position: absolute; right: 7px; bottom: 6px; width: 0; height: 0;
+  border-left: 5px solid var(--accent); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.key.folder { }
+.key.back { background: transparent; border: 1px dashed var(--border-strong); color: var(--text-2); }
+.key.empty { background: transparent; border: 1px dashed var(--border); border-bottom-width: 1px; }
+
+/* 카드 공통 */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 8px; }
+
+/* 달력 */
+.cal-head { display: flex; align-items: center; height: 26px; margin-bottom: 4px; }
+.cal-head .m { flex: 1; font-size: 13px; font-weight: 700; padding-left: 4px; }
+.ib {
+  width: 26px; height: 26px; border-radius: var(--r-sm); display: grid; place-items: center;
+  color: var(--text-2); font-size: 9px;
+}
+.ib.txt { width: auto; padding: 0 8px; font-size: 12px; }
+.ib.hover { background: var(--hover); color: var(--text); }
+.week, .days { display: grid; grid-template-columns: repeat(7, 1fr); }
+.week div { height: 22px; display: grid; place-items: center; font-size: 11px; color: var(--text-2); }
+.week .sun, .days .sun { color: var(--sun); }
+.days div {
+  position: relative; height: 30px; display: grid; place-items: center; font-size: 12px; border-radius: var(--r-sm);
+  margin: 1px 3px;
+}
+.days .out { color: var(--text-3); }
+.days .ev { font-weight: 700; }
+.days .ev::after {
+  content: ""; position: absolute; bottom: 3px; left: 50%; width: 4px; height: 4px; margin-left: -2px;
+  border-radius: 50%; background: var(--accent);
+}
+.days .today { box-shadow: inset 0 0 0 1px var(--accent); color: var(--accent-text); }
+.days .sel { background: var(--accent); color: var(--on-accent); }
+.days .sel::after { background: var(--on-accent); }
+
+/* 일정 */
+.ev-head { display: flex; align-items: baseline; gap: 8px; padding: 2px 4px 6px; }
+.ev-head b { font-size: 13px; }
+.ev-head span { font-size: 11px; color: var(--text-2); }
+.list { border-radius: var(--r-sm); background: var(--list); border: 1px solid var(--border); padding: 3px; }
+.row { height: 28px; display: flex; align-items: center; gap: 8px; padding: 0 8px; border-radius: var(--r-sm); font-size: 12px; }
+.row .b { width: 3px; height: 14px; border-radius: 2px; background: var(--text-3); }
+.row.sel { background: var(--row-sel); }
+.row.sel .b { background: var(--accent); }
+.row .tm { color: var(--text-2); font-size: 11px; width: 34px; }
+.inrow { display: flex; gap: 6px; margin-top: 8px; }
+.input {
+  flex: 1; height: 28px; border-radius: var(--r-sm); background: var(--input); border: 1px solid var(--border);
+  border-bottom: 1px solid var(--input-line); display: flex; align-items: center; padding: 0 8px; color: var(--text-3); font-size: 12px;
+}
+.input.focus { border-bottom: 2px solid var(--accent); color: var(--text); }
+.btn {
+  height: 28px; padding: 0 14px; border-radius: var(--r-sm); display: grid; place-items: center; font-size: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-bottom-color: var(--edge); color: var(--text);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* ---------- 오른쪽 견본 ---------- */
+.side { flex: 1; display: flex; flex-direction: column; gap: 18px; color: var(--desk-text); }
+.side h1 { font-size: 18px; font-weight: 700; }
+.side h1 small { display: block; font-size: 12px; font-weight: 400; opacity: .75; margin-top: 4px; }
+.side h2 { font-size: 12px; font-weight: 700; margin-bottom: 8px; opacity: .85; }
+.panel { background: var(--bg); border: 1px solid var(--frame); border-radius: 8px; padding: 12px; color: var(--text); }
+.states { display: flex; gap: 10px; }
+.states figure { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.states figcaption { font-size: 11px; color: var(--text-2); }
+.tbrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.menu {
+  width: 200px; background: var(--menu); border: 1px solid var(--frame); padding: 4px 0;
+}
+.mi { height: 30px; display: flex; align-items: center; padding: 0 14px; font-size: 12px; margin: 0 4px; border-radius: var(--r-sm); }
+.mi.hover { background: var(--hover); }
+.mi.danger { color: var(--danger); }
+.sep { height: 1px; background: var(--border); margin: 4px 0; }
+.sw { display: flex; flex-wrap: wrap; gap: 6px; }
+.sw div { width: 88px; font-size: 10px; color: var(--text-2); }
+.sw i { display: block; height: 26px; border-radius: 4px; border: 1px solid var(--frame); margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<div class="win">
+  <div class="cap"><span class="t">DEX</span><span class="x">✕</span></div>
+  <div class="client">
+    <div class="toolbar">
+      <div class="tb">캘린더 <span class="chev">▲</span></div>
+      <div class="tb on"><span class="dot"></span>위에 표시</div>
+      <div class="tb"><span class="dot"></span>위치 잠금</div>
+      <div class="slider">
+        <div class="track"><div class="fill" style="width:81%"></div><div class="thumb" style="left:81%"></div></div>
+        <span class="pct num">85%</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="key">메모장</div>
+      <div class="key">다운로드</div>
+      <div class="key hover">구글</div>
+      <div class="key">전체선택<br>복사</div>
+      <div class="key">서명 입력</div>
+      <div class="key folder">도구<span class="fold"></span></div>
+    </div>
+
+    <div class="card">
+      <div class="cal-head">
+        <span class="m">2026년 10월</span>
+        <span class="ib txt">오늘</span>
+        <span class="ib">◀</span>
+        <span class="ib">▶</span>
+      </div>
+      <div class="week"><div class="sun">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div>
+      <div class="days num">
+        <div class="out">27</div><div class="out">28</div><div class="out">29</div><div class="out">30</div><div>1</div><div class="ev">2</div><div>3</div>
+        <div class="sun today">4</div><div>5</div><div>6</div><div class="ev">7</div><div>8</div><div class="ev">9</div><div>10</div>
+        <div class="sun">11</div><div>12</div><div>13</div><div>14</div><div class="ev sel">15</div><div>16</div><div>17</div>
+        <div class="sun">18</div><div>19</div><div class="ev">20</div><div>21</div><div>22</div><div>23</div><div>24</div>
+        <div class="sun">25</div><div>26</div><div>27</div><div class="ev">28</div><div>29</div><div>30</div><div>31</div>
+        <div class="out sun">1</div><div class="out">2</div><div class="out">3</div><div class="out">4</div><div class="out">5</div><div class="out">6</div><div class="out">7</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ev-head"><b>10월 15일 목요일</b><span>일정 3개</span></div>
+      <div class="list">
+        <div class="row"><span class="b"></span><span class="tm num">09:30</span>주간 회의</div>
+        <div class="row sel"><span class="b"></span><span class="tm num">14:00</span>디자인 검토</div>
+        <div class="row"><span class="b"></span><span class="tm num"></span>월간 보고서 제출</div>
+      </div>
+      <div class="inrow">
+        <div class="input">새 일정 입력</div>
+        <div class="btn primary">추가</div>
+        <div class="btn">삭제</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="side">
+  <h1>B. 페이퍼 키캡 (따뜻한 라이트)<small>미색 바탕 + 아래 테두리 2px로 키캡 느낌 + 주황 강조</small></h1>
+
+  <div>
+    <h2>단축키 버튼 상태</h2>
+    <div class="panel states">
+      <figure><div class="key">메모장</div><figcaption>기본</figcaption></figure>
+      <figure><div class="key hover">메모장</div><figcaption>호버</figcaption></figure>
+      <figure><div class="key press">메모장</div><figcaption>눌림</figcaption></figure>
+      <figure><div class="key back">◀ 뒤로</div><figcaption>뒤로</figcaption></figure>
+    </div>
+  </div>
+
+  <div>
+    <h2>도구줄 토글 · 입력칸</h2>
+    <div class="panel tbrow">
+      <div class="tb"><span class="dot"></span>위치 잠금</div>
+      <div class="tb on"><span class="dot"></span>위치 잠금</div>
+      <div class="tb">캘린더 <span class="chev">▼</span></div>
+      <div class="input focus" style="flex:none;width:150px">회의 준비|</div>
+    </div>
+  </div>
+
+  <div>
+    <h2>우클릭 메뉴</h2>
+    <div class="menu">
+      <div class="mi">설정 다시 불러오기</div>
+      <div class="mi hover">설정 파일 열기</div>
+      <div class="sep"></div>
+      <div class="mi danger">종료</div>
+    </div>
+  </div>
+
+  <div>
+    <h2>색 토큰</h2>
+    <div class="panel sw"><div><i style="background:#F7F5F2"></i>bg<br>#F7F5F2</div><div><i style="background:#FFFFFF"></i>card<br>#FFFFFF</div><div><i style="background:#FFFFFF"></i>surface<br>#FFFFFF</div><div><i style="background:#E3DFD9"></i>border<br>#E3DFD9</div><div><i style="background:#1F1D1A"></i>text<br>#1F1D1A</div><div><i style="background:#6B665F"></i>text-2<br>#6B665F</div><div><i style="background:#C2410C"></i>accent<br>#C2410C</div><div><i style="background:#F3EFE9"></i>hover<br>#F3EFE9</div><div><i style="background:#ECE7E0"></i>press<br>#ECE7E0</div><div><i style="background:#FBE9DF"></i>on-bg<br>#FBE9DF</div><div><i style="background:#9A3412"></i>on-text<br>#9A3412</div><div><i style="background:#C2410C"></i>sun<br>#C2410C</div></div>
+  </div>
+</div>
+
+</body>
+</html>

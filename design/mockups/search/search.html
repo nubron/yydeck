@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>일정 검색 시안</title>
+<style>
+/* 색 토큰은 Dex.cs class Theme(Paper / Graphite / SummerLight) 값 그대로 */
+.paper {
+  --bg:#F7F5F2; --card:#FFFFFF; --surface:#FFFFFF; --list:#FAF9F7; --input:#FFFFFF; --input-line:#8A867F;
+  --border:#E3DFD9; --border-strong:#C9C4BC; --edge:#CFCAC2; --edge-w:2px; --frame:#D6D2CC;
+  --text:#1F1D1A; --text-2:#6B665F; --text-3:#B3ADA4; --accent:#C2410C; --on-accent:#FFFFFF;
+  --on-bg:#FBE9DF; --on-border:#EBB89C; --on-text:#9A3412; --row-sel:#FBE9DF;
+  --dinner-bg:#ECEAFB; --dinner-border:#B9B2EC; --dinner-text:#4A3AA8;
+  --todo-bg:#DEDBD6; --todo-border:#B3ADA4; --todo-text:#1F1D1A;
+  --sb-thumb:#8A8A8A; --sb-arrow:#9A9A9A;
+}
+.graphite {
+  --bg:#202020; --card:#272727; --surface:#2D2D2D; --list:#232323; --input:#1C1C1C; --input-line:#5A5A5A;
+  --border:#383838; --border-strong:#4A4A4A; --edge:#383838; --edge-w:1px; --frame:#3A3A3A;
+  --text:#F3F3F3; --text-2:#A0A0A0; --text-3:#5F5F5F; --accent:#60CDFF; --on-accent:#002A3D;
+  --on-bg:#173445; --on-border:#2A607D; --on-text:#BFEBFF; --row-sel:#30404A;
+  --dinner-bg:#2E2442; --dinner-border:#5B4A86; --dinner-text:#D9CCFF;
+  --todo-bg:#404040; --todo-border:#6A6A6A; --todo-text:#F3F3F3;
+  --sb-thumb:#9B9B9B; --sb-arrow:#8A8A8A;
+}
+.summer {
+  --bg:#EDF5FA; --card:#FFFFFF; --surface:#FFFFFF; --list:#F6FAFC; --input:#FFFFFF; --input-line:#7F949E;
+  --border:#D4E4EC; --border-strong:#B4CBD6; --edge:#C2D7E1; --edge-w:2px; --frame:#C7DBE4;
+  --text:#10242E; --text-2:#4A6370; --text-3:#73888F; --accent:#00766E; --on-accent:#FFFFFF;
+  --on-bg:#DDF2EF; --on-border:#86CCC4; --on-text:#00574F; --row-sel:#DDF2EF;
+  --dinner-bg:#ECE8FB; --dinner-border:#B7ACE6; --dinner-text:#47379C;
+  --todo-bg:#D3D6D8; --todo-border:#9EA6AB; --todo-text:#10242E;
+  --sb-thumb:#8A8A8A; --sb-arrow:#9A9A9A;
+}
+:root {
+  --page:#DADDE1; --page-text:#1B2128; --page-2:#5A626B; --page-line:#C3C8CE;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#DADDE1; } }
+* { box-sizing:border-box; margin:0; padding:0; }
+html, body { background:var(--page); }
+body { font-family:"Malgun Gothic","맑은 고딕",sans-serif; font-size:12px; color:var(--page-text);
+  width:1560px; padding:24px 28px 28px; }
+h1 { font-size:18px; margin-bottom:4px; }
+.lead { color:var(--page-2); font-size:12px; margin-bottom:18px; }
+.ico { font-family:"Segoe Fluent Icons","Segoe MDL2 Assets"; font-style:normal; line-height:1; }
+.num { font-family:"Segoe UI","Malgun Gothic",sans-serif; }
+
+.heads { display:grid; grid-template-columns:repeat(4,354px); gap:0 28px; margin-left:0; margin-bottom:6px; }
+.heads div { font-weight:bold; font-size:13px; }
+.heads span { display:block; font-weight:normal; font-size:11px; color:var(--page-2); margin-top:2px; }
+.rowlabel { font-size:12px; font-weight:bold; margin:14px 0 6px; color:var(--page-text); }
+.rowlabel span { font-weight:normal; color:var(--page-2); }
+.states { display:grid; grid-template-columns:repeat(4,354px); gap:0 28px; }
+
+/* 창 일부: 바탕 여백 8 + 할 일 카드 338×199 */
+.strip { width:354px; height:215px; padding:8px; background:var(--bg); border-radius:6px; }
+.card { position:relative; width:338px; height:199px; background:var(--card); border:1px solid var(--border); border-radius:8px; color:var(--text); }
+.title { position:absolute; left:12px; top:8px; height:21px; display:flex; align-items:flex-end; gap:8px; white-space:nowrap; }
+.title b { font-size:13px; line-height:17px; }
+.title small { font-size:11px; color:var(--text-2); line-height:15px; }
+.hol { position:absolute; right:12px; top:11px; display:flex; align-items:center; gap:4px; font-size:11px; color:var(--text-2); }
+.cb { width:14px; height:14px; border:1px solid var(--text-2); border-radius:3px; display:inline-block; }
+.cb.on { background:var(--accent); border-color:var(--accent); position:relative; }
+.cb.on::after { content:""; position:absolute; left:3px; top:1px; width:4px; height:8px; border:solid var(--on-accent); border-width:0 1.6px 1.6px 0; transform:rotate(40deg); }
+
+.lframe { position:absolute; left:8px; top:35px; width:322px; height:120px; background:var(--list); border:1px solid var(--border); border-radius:4px; }
+.list { position:absolute; left:4px; top:4px; width:314px; height:112px; overflow:hidden; }
+.pic { position:absolute; left:187px; top:28px; width:84px; height:84px; }
+.rows { position:absolute; left:0; top:0; width:297px; }
+.list.noscroll .rows { width:314px; }
+.row { position:relative; height:28px; display:flex; align-items:center; white-space:nowrap; border-radius:4px; }
+.row.sel { background:var(--row-sel); }
+.row .box { position:absolute; left:7px; top:7px; }
+.row .txt { position:absolute; left:30px; right:8px; top:0; height:28px; line-height:28px; font-size:12px; overflow:hidden; text-overflow:ellipsis; }
+.row.done .txt { color:var(--text-3); text-decoration:line-through; }
+.row .rep { position:absolute; right:8px; top:8px; font-size:12px; color:var(--text-2); }
+.pill { display:inline-block; height:16px; line-height:14px; border-radius:8px; padding:0 5px; font-size:10px; border:1px solid; vertical-align:1px; margin-right:6px; }
+.pill.l { background:var(--on-bg); border-color:var(--on-border); color:var(--on-text); }
+.pill.d { background:var(--dinner-bg); border-color:var(--dinner-border); color:var(--dinner-text); }
+
+/* 검색 결과 행: 체크박스 칸을 비우고 날짜 배지(56) + 내용 */
+.row.s .txt { left:66px; }
+.dbadge { position:absolute; left:6px; top:6px; width:54px; height:16px; border:1px solid var(--border-strong); border-radius:4px;
+  font-size:11px; line-height:14px; color:var(--text-2); display:flex; align-items:center; justify-content:center; gap:3px; }
+.dbadge .num { font-size:11px; }
+.dbadge .ico { font-size:10px; }
+.row.past .txt { color:var(--text-2); }
+.row.past .dbadge { color:var(--text-3); border-color:var(--border); }
+.row.done .dbadge { color:var(--text-3); border-color:var(--border); }
+.row.split::before { content:""; position:absolute; left:6px; right:6px; top:-0.5px; height:1px; background:var(--border-strong); }
+mark { background:none; color:var(--accent); font-weight:bold; }
+.row.done mark { color:var(--text-3); }
+
+.hint { position:absolute; left:0; right:0; top:34px; text-align:center; }
+.hint p { font-size:12px; color:var(--text-2); line-height:18px; }
+.hint p + p { font-size:11px; color:var(--text-3); }
+
+/* 스크롤바(Win11 Explorer / DarkMode_Explorer 테마의 얇은 막대 모양) */
+.sb { position:absolute; left:297px; top:0; width:17px; height:112px; }
+.sb .a { position:absolute; left:0; width:17px; text-align:center; font-size:6px; color:var(--sb-arrow); }
+.sb .t { position:absolute; left:6.5px; width:4px; border-radius:2px; background:var(--sb-thumb); }
+
+/* 입력줄 (y 163) */
+.btn { position:absolute; top:163px; height:28px; border-radius:4px; background:var(--surface); border:1px solid var(--border); border-bottom:var(--edge-w) solid var(--edge);
+  display:flex; align-items:center; justify-content:center; color:var(--text-2); }
+.btn .ico { font-size:16px; }
+.meal { left:8px; width:44px; background:var(--todo-bg); border:1px solid var(--todo-border); color:var(--todo-text); font-size:12px; }
+.paste { left:228px; width:30px; } .repeat { left:264px; width:30px; }
+.add { left:300px; width:30px; background:var(--accent); border:none; color:var(--on-accent); }
+.btn.off { background:var(--surface); border:1px solid var(--border); border-bottom:var(--edge-w) solid var(--edge); color:var(--text-3); }
+.ibox { position:absolute; left:58px; top:163px; width:164px; height:28px; background:var(--input); border-radius:4px;
+  border:1px solid var(--border); border-bottom:1px solid var(--input-line); }
+.ibox .cue, .ibox .val { position:absolute; left:8px; top:0; line-height:26px; font-size:12px; }
+.ibox .cue { color:var(--text-3); }
+.ibox.search { border:1px solid var(--accent); border-bottom-width:2px; }
+.ibox.search .mag { position:absolute; left:7px; top:7px; font-size:12px; color:var(--text-2); }
+.ibox.search .cue, .ibox.search .val { left:25px; }
+.ibox.search .x { position:absolute; right:6px; top:8px; font-size:10px; color:var(--text-2); }
+.caret { display:inline-block; width:1px; height:14px; background:var(--text); vertical-align:-2px; margin-left:1px; }
+.ibox .cue .caret { margin:0 1px 0 0; }
+
+/* 설명 */
+.notes { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:26px; }
+.notes h2 { font-size:14px; margin-bottom:8px; }
+table { border-collapse:collapse; width:100%; background:#FFFFFF; border:1px solid var(--page-line); }
+th, td { text-align:left; vertical-align:top; padding:6px 10px; border-bottom:1px solid #E6E8EB; font-size:12px; line-height:18px; }
+th { background:#F2F4F6; font-weight:bold; white-space:nowrap; }
+td:first-child { white-space:nowrap; font-weight:bold; width:120px; }
+kbd { font-family:"Segoe UI",sans-serif; font-size:11px; border:1px solid #C3C8CE; border-bottom-width:2px; border-radius:3px; padding:0 4px; background:#FAFAFA; }
+</style>
+</head>
+<body>
+<h1>일정 검색 시안</h1>
+<p class="lead">할 일 카드만 실제 크기(1배, 338×199)로 그렸다. 달력 카드·덱은 바뀌지 않는다. 오늘 = 2026-10-04(일), 검색어 = “회의”.</p>
+
+<div class="heads">
+  <div>① 평소<span>지금 그대로</span></div>
+  <div>② 검색 진입<span>Ctrl+F 또는 우클릭 [일정 검색], 빈 검색칸</span></div>
+  <div>③ 입력 중 결과<span>앞으로 3(반복 1) · 지난 2(완료 1), 5개라 스크롤</span></div>
+  <div>④ 결과 없음<span>“워크숍”</span></div>
+</div>
+
+<div id="out"></div>
+
+<div class="notes">
+  <div>
+    <h2>상호작용 규칙</h2>
+    <table>
+      <tr><th>입력</th><th>동작</th></tr>
+      <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd> / 우클릭 [일정 검색]</td><td>입력칸이 검색칸으로 바뀌고 커서가 들어간다(창을 잠깐 활성화, 지금 입력칸 누를 때와 같은 방식). 수정 중이던 항목·점심/저녁 상태·골라 둔 반복은 취소한다. 검색 중 다시 누르면 검색어 전체 선택.</td></tr>
+      <tr><td>글자 입력</td><td>입력하는 대로 목록 자리에 모든 날짜의 일치 항목. 대소문자 무시, 포함 검색. 첫 결과가 선택(row-sel)되어 있어 바로 <kbd>Enter</kbd> 가능.</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>검색칸에 커서가 있는 채로 결과 선택을 옮긴다(목록이 따라 스크롤).</td></tr>
+      <tr><td><kbd>Enter</kbd> / 더블클릭</td><td>그 날짜로 달력 이동 + 검색 종료(입력칸은 빈 할 일 입력으로). 그 날 목록에서 해당 항목을 선택해 둔다. 반복 줄은 다음 날짜(끝난 반복은 마지막 날짜)로.</td></tr>
+      <tr><td>한 번 클릭</td><td>선택만(이동 안 함). 체크·호버 ✕·우클릭 항목 메뉴는 검색 중 없음.</td></tr>
+      <tr><td><kbd>Esc</kbd> / 검색칸 ✕</td><td>검색 종료, 보던 날짜·목록 그대로.</td></tr>
+      <tr><td>달력 날짜 클릭</td><td>검색 종료 후 그 날짜로(평소 날짜 바꾸기와 같음).</td></tr>
+      <tr><td>결과 5개 이상</td><td>목록 높이 그대로(4줄), 스크롤.</td></tr>
+    </table>
+  </div>
+  <div>
+    <h2>표시 규칙</h2>
+    <table>
+      <tr><th>요소</th><th>모양</th></tr>
+      <tr><td>검색칸</td><td>왼쪽 돋보기(E721 12px, text-2) + 안내 글 “일정 검색”(text-3) + 오른쪽 ✕(E711 10px, 검색 닫기). 테두리 1px accent, 아래 2px accent.</td></tr>
+      <tr><td>카드 제목</td><td>“일정 검색” + 보조 글 “모든 날짜” / “5개” / “0개”. [☐ 휴일]은 날짜 기능이라 숨김.</td></tr>
+      <tr><td>체크박스</td><td>숨김. 그 칸(28px)을 날짜 배지가 쓴다.</td></tr>
+      <tr><td>날짜 배지</td><td>54×16, 모서리 4(점심·저녁 배지는 8이라 구분), border-strong 1px, text-2, 11px. 형식 <span class="num">10/06</span> 월. 반복은 ↻ + 규칙(매주 수 · 매일 · 평일 · 매월 12일 · 매년 3/15).</td></tr>
+      <tr><td>앞으로 / 지난</td><td>오늘 포함 앞으로(가까운 순) → 지난(최근 순). 경계에 1px 선(border-strong, 높이 0이라 줄 수 안 줄어듦). 지난 줄은 내용 text-2, 배지 text-3.</td></tr>
+      <tr><td>완료</td><td>내용 text-3 + 취소선, 배지 text-3(평소 목록과 같은 흐림).</td></tr>
+      <tr><td>일치 글자</td><td>accent + Bold. 완료 줄은 Bold만(text-3).</td></tr>
+      <tr><td>입력줄 버튼</td><td>[할일] [붙여넣기] [↻] [+] 모두 꺼짐: surface 바탕 + text-3 글자·글리프(붙여넣기 창 [저장] 꺼짐과 같은 규칙). 자리 그대로라 검색칸 너비 164 유지.</td></tr>
+      <tr><td>계절 그림</td><td>평소와 같이 목록 바탕 다음, 행 전에 그린다. 결과 줄·안내 글 뒤에 그대로 보임.</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const G = { add:"", paste:"", rep:"", x:"", mag:"" };
+const ico = (c, cls) => `<i class="ico ${cls||""}">${c}</i>`;
+
+function hl(text, q) {
+  if (!q) return text;
+  return text.split(q).join(`<mark>${q}</mark>`);
+}
+
+// 여름 목록 그림(Decor.ListPicture Summer, 밝음 #DCEEF4). 전체 3px 위로.
+const summerPic = `<svg class="pic" viewBox="0 0 84 84" width="84" height="84"><g transform="translate(0,-3)" fill="none" stroke="#DCEEF4">
+<path d="M54 44 L31.45 35.79 A24 24 0 0 1 76.55 35.79 Z" fill="#DCEEF4" stroke="none"/>
+<rect x="48" y="44" width="12" height="6" fill="#DCEEF4" stroke="none"/>
+<path stroke-width="3" d="M2 62 A9 9 0 0 1 20 62 A9 9 0 0 0 38 62 A9 9 0 0 1 56 62 A9 9 0 0 0 74 62 A9 9 0 0 1 82 56"/>
+<path stroke-width="3" d="M2 76 A9 9 0 0 1 20 76 A9 9 0 0 0 38 76 A9 9 0 0 1 56 76 A9 9 0 0 0 74 76 A9 9 0 0 1 82 70"/>
+<circle cx="16" cy="24" r="5" stroke-width="2.5"/><circle cx="26" cy="10" r="3" stroke-width="2"/></g></svg>`;
+
+function scrollbar(atEnd) {
+  const track = 112 - 24, len = Math.round(track * 4 / 5), top = 12 + (atEnd ? track - len : 0);
+  return `<div class="sb"><div class="a" style="top:3px">▲</div><div class="t" style="top:${top}px;height:${len}px"></div><div class="a" style="bottom:3px">▼</div></div>`;
+}
+
+function normalRows() {
+  return [
+    `<div class="row"><span class="cb box"></span><div class="txt"><span class="pill l">점심</span>팀 점심</div></div>`,
+    `<div class="row"><span class="cb box"></span><div class="txt">14:00 회의 자료 정리</div></div>`,
+    `<div class="row done"><span class="cb on box"></span><div class="txt">보고서 초안</div></div>`,
+  ].join("");
+}
+
+const results = [
+  { d:"10/05", w:"월", t:"09:00 팀 회의" , sel:true },
+  { rep:"매주 수", t:"08:30 B/O 주간회의 613-1호" },
+  { d:"10/08", w:"목", t:"14:00 MPIS 회의 (702-1호)" },
+  { d:"10/02", w:"금", t:"14:00 회의 준비 자료 공유", past:true, done:true, split:true },
+  { d:"09/28", w:"월", t:"10:00 분기 회의", past:true },
+];
+
+function resultRows(q) {
+  return results.map(r => {
+    const cls = ["row","s", r.sel?"sel":"", r.past?"past":"", r.done?"done":"", r.split?"split":""].join(" ");
+    const badge = r.rep ? `${ico(G.rep)}<span>${r.rep}</span>` : `<span class="num">${r.d}</span><span>${r.w}</span>`;
+    return `<div class="${cls}"><span class="dbadge">${badge}</span><div class="txt">${hl(r.t, q)}</div></div>`;
+  }).join("");
+}
+
+function card(state, summer, scrolledEnd) {
+  const search = state > 1;
+  let title, sub, listInner, scroll = false, top = 0;
+  if (!search) {
+    title = "10월 4일 일요일"; sub = "할 일 3개 · 완료 1"; listInner = normalRows();
+  } else if (state === 2) {
+    title = "일정 검색"; sub = "모든 날짜";
+    listInner = `<div class="hint"><p>찾을 글자를 입력하세요</p><p>Enter 그 날짜로 이동 · Esc 닫기</p></div>`;
+  } else if (state === 3) {
+    title = "일정 검색"; sub = "5개"; listInner = resultRows("회의"); scroll = true; top = scrolledEnd ? -28 : 0;
+  } else {
+    title = "일정 검색"; sub = "0개";
+    listInner = `<div class="hint"><p>‘워크숍’이 들어간 일정이 없습니다</p><p>완료·지난 일정까지 모두 찾았습니다</p></div>`;
+  }
+  const hol = search ? "" : `<div class="hol"><span class="cb"></span>휴일</div>`;
+  const list = `<div class="lframe"><div class="list ${scroll?"":"noscroll"}">${summer?summerPic:""}
+      <div class="rows" style="top:${top}px">${listInner}</div>${scroll?scrollbar(scrolledEnd):""}</div></div>`;
+  let input;
+  if (!search) {
+    input = `<div class="btn meal">할일</div><div class="ibox"><span class="cue">새 할 일 입력</span></div>
+      <div class="btn paste">${ico(G.paste)}</div><div class="btn repeat">${ico(G.rep)}</div><div class="btn add">${ico(G.add)}</div>`;
+  } else {
+    const field = state === 2 ? `<span class="cue"><i class="caret"></i>일정 검색</span>`
+      : `<span class="val">${state===3?"회의":"워크숍"}<i class="caret"></i></span>`;
+    input = `<div class="btn meal off">할일</div><div class="ibox search">${ico(G.mag,"mag")}${field}${ico(G.x,"x")}</div>
+      <div class="btn paste off">${ico(G.paste)}</div><div class="btn repeat off">${ico(G.rep)}</div><div class="btn add off">${ico(G.add)}</div>`;
+  }
+  return `<div class="strip"><div class="card"><div class="title"><b>${title}</b><small>${sub}</small></div>${hol}${list}${input}</div></div>`;
+}
+
+const sets = [
+  { cls:"paper", label:"기본 · 페이퍼 키캡", note:"(라이트)" },
+  { cls:"graphite", label:"기본 · 그래파이트", note:"(다크)" },
+  { cls:"summer", label:"여름 · 밝음", note:"(장식 켜짐: 목록 그림이 결과 줄 뒤에 그대로. ③은 스크롤을 끝까지 내린 모습)" },
+];
+document.getElementById("out").innerHTML = sets.map(s =>
+  `<div class="rowlabel">${s.label} <span>${s.note}</span></div><div class="states ${s.cls}">` +
+  [1,2,3,4].map(n => card(n, s.cls==="summer", s.cls==="summer" && n===3)).join("") + `</div>`).join("");
+</script>
+</body>
+</html>

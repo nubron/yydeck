@@ -1,0 +1,141 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YY DECK 계절 테마 · 세부</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#5E6670}
+body{font-family:"Malgun Gothic","맑은 고딕",sans-serif;color:#F2F4F7;padding:28px}
+h1{font-size:22px;font-weight:700} .lead{font-size:13px;opacity:.85;margin:6px 0 20px;line-height:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,max-content);gap:28px 36px}
+.cell h2{font-size:14px;font-weight:700;margin-bottom:4px} .cell p{font-size:12px;opacity:.85;margin-bottom:10px;max-width:531px;line-height:17px}
+.z15{zoom:1.5} .z125{zoom:1.25} .z3{zoom:3}
+.win{position:relative;width:354px;height:580px;background:var(--Bg);outline:1px solid var(--Frame);border-radius:8px;overflow:hidden;color:var(--Text);font-size:12px}
+.win>*,.card>*,.list>*{position:absolute}
+.deco{position:absolute;overflow:visible}
+.gl{font-family:"Segoe Fluent Icons","Segoe MDL2 Assets";font-style:normal;font-weight:400}
+.ttl{font-size:13px;font-weight:700;line-height:16px}
+.ib{width:30px;height:24px;border-radius:4px;background:var(--Surface);border:1px solid var(--Border);display:grid;place-items:center;color:var(--Text2);font-size:16px}
+.ib.on{background:var(--OnBg);border-color:var(--OnBorder);color:var(--OnText)}
+.xb{width:28px;height:28px;display:grid;place-items:center;color:var(--Text2);font-size:12px}
+.slider{width:60px;height:24px}
+.slider i{position:absolute;display:block}
+.slider .tr{left:0;right:0;top:10px;height:4px;border-radius:2px;background:var(--Track)}
+.slider .fl{left:0;top:10px;height:4px;border-radius:2px;background:var(--Accent)}
+.slider .th{top:5px;width:14px;height:14px;border-radius:7px;background:var(--Thumb);border:3px solid var(--Accent)}
+.card{background:var(--Card);border:1px solid var(--Border);border-radius:8px}
+.ct{font-size:13px;font-weight:700;line-height:20px;white-space:nowrap}
+.ct small{font-size:11px;font-weight:400;color:var(--Text2);margin-left:4px}
+.seg{display:flex;height:22px;border:1px solid var(--Border);border-bottom-color:var(--Edge);border-radius:4px;background:var(--Surface);overflow:hidden}
+.seg span{width:24px;display:grid;place-items:center;font-size:12px;color:var(--Text2)}
+.seg span.on{background:var(--OnBg);color:var(--OnText);box-shadow:inset 0 0 0 1px var(--OnBorder);border-radius:4px}
+.hb{width:24px;height:24px;display:grid;place-items:center;color:var(--Text2);font-size:9px}
+
+.wd{height:22px;display:grid;place-items:center;font-size:11px;color:var(--Text2)}
+.wd.sun{color:var(--Sun)}
+.dc{height:30px;border-radius:4px;display:grid;place-items:center;font-family:"Segoe UI";font-size:12px;color:var(--Text)}
+.dc.ev{font-weight:700}
+.dc.sun{color:var(--Sun)}
+.dc.today{box-shadow:inset 0 0 0 1px var(--Accent);color:var(--Accent)}
+.dc.sel{background:var(--Accent);color:var(--OnAccent)}
+.dot{position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:2px;background:var(--Accent)}
+.dot.over{background:var(--Overdue)} .dot.done{background:var(--Text3)} .sel .dot{background:var(--OnAccent)}
+.hol{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--Text2);height:16px}
+.cb{position:relative;display:inline-grid;place-items:center;width:14px;height:14px;border-radius:3px;border:1px solid var(--Text2);flex:none;font-family:"Segoe Fluent Icons";font-size:10px;font-style:normal;color:var(--OnAccent)}
+.cb.on{background:var(--Accent);border-color:var(--Accent)}
+.list{background:var(--List);border:1px solid var(--Border);border-radius:4px}
+.row{left:2px;right:2px;height:28px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:12px;white-space:nowrap}
+.row .tx{flex:1;font-family:"Malgun Gothic"}
+.row.done .tx{color:var(--Text3);text-decoration:line-through}
+.row .rt{font-size:12px;color:var(--Text2)}
+.bd{height:16px;padding:0 6px;border-radius:8px;font-size:10px;font-weight:400;display:grid;place-items:center;border:1px solid}
+.bd.lunch{background:var(--OnBg);border-color:var(--OnBorder);color:var(--OnText)}
+.bd.dinner{background:var(--DinnerBg);border-color:var(--DinnerBorder);color:var(--DinnerText)}
+.tb{height:28px;border-radius:4px;background:var(--Surface);border:1px solid var(--Border);border-bottom:var(--edgew) solid var(--Edge);display:grid;place-items:center;font-size:12px;color:var(--Text2)}
+.tb .gl{font-size:16px}
+.tb.todo{background:var(--TodoBg);border-color:var(--TodoBorder);color:var(--TodoText)}
+.tb.lunch{background:var(--OnBg);border-color:var(--OnBorder);color:var(--OnText)}
+.tb.dinner{background:var(--DinnerBg);border-color:var(--DinnerBorder);color:var(--DinnerText)}
+.tb.pri{background:var(--Accent);border-color:var(--Accent);color:var(--OnAccent)}
+.in{height:28px;border-radius:4px;background:var(--Input);border:1px solid var(--Border);border-bottom-color:var(--InputLine);display:flex;align-items:center;padding:0 8px;font-size:12px;color:var(--Text3);white-space:nowrap;overflow:hidden}
+.in.focus{border-bottom:2px solid var(--Accent)}
+.in .cur{display:inline-block;width:1px;height:14px;background:var(--Text);margin-right:1px}
+.key{width:80px;height:64px;border-radius:6px;background:var(--Surface);border:1px solid var(--Border);border-bottom:var(--edgew) solid var(--Edge)}
+.key .ic{position:absolute;left:0;right:0;top:5px;height:24px;display:grid;place-items:center}
+.key .ic .gl{font-size:22px;color:var(--Icon)}
+.key .lb{position:absolute;left:4px;right:4px;top:30px;text-align:center;font-size:12px;line-height:15px;word-break:keep-all;overflow-wrap:anywhere}
+.key.empty{background:transparent;border:1px dashed var(--Border);display:grid;place-items:center}
+.key .plus{font-size:20px;color:var(--Text2)}
+.tri{position:absolute;right:7px;bottom:6px;border-left:5px solid var(--Accent);border-top:4px solid transparent;border-bottom:4px solid transparent}
+/* 상세 */
+.drow{display:flex;gap:24px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:var(--Bg);outline:1px solid var(--Frame);color:var(--Text)}
+.drow>.lab{width:120px;font-size:13px;font-weight:700}
+.drow>.lab small{display:block;font-weight:400;font-size:11px;color:var(--Text2);margin-top:4px;line-height:15px}
+.dcol{display:flex;flex-direction:column;gap:6px}
+.dcap{font-size:10px;color:var(--Text2)}
+.alert{position:relative;width:280px;height:108px;background:var(--Bg);outline:1px solid var(--Frame);border-radius:8px;padding:12px}
+.alert .a1{font-size:11px;color:var(--Accent);height:16px} .alert .a2{font-size:16px;font-weight:700;margin-top:4px}
+.alert .a3{font-size:11px;color:var(--Text2);margin-top:2px} .alert .a4{font-size:11px;color:var(--Text3);margin-top:4px}
+.menu{width:200px;background:var(--Menu);outline:1px solid var(--Frame);padding:4px 0;font-size:12px}
+.mi{height:30px;display:flex;align-items:center;padding:0 14px 0 28px;margin:0 4px;border-radius:4px;position:relative}
+.mi.hover{background:var(--Hover)} .mi.danger{color:var(--Danger)}
+.mi .ck{position:absolute;left:8px;color:var(--Accent);font-family:"Segoe Fluent Icons";font-size:12px}
+.sep{height:1px;background:var(--Border);margin:4px 0}
+.states{position:relative;width:240px}
+.srow{position:relative;height:44px;background:var(--Card);border:1px solid var(--Border);border-radius:8px;margin-bottom:6px}
+.srow>*{position:absolute}
+.paste{position:relative;width:360px;height:206px;background:var(--Bg);outline:1px solid var(--Frame);border-radius:8px}
+.paste>*{position:absolute}
+.paste .pt{left:12px;top:9px;font-size:12px} .paste .px{right:10px;top:6px;font-size:12px;color:var(--Text2)}
+.paste .ta{left:12px;top:36px;width:336px;height:96px;background:var(--Input);border:1px solid var(--Border);border-bottom:2px solid var(--Accent);border-radius:4px;padding:6px 8px;font-size:12px;line-height:16px}
+.paste .res{left:12px;top:140px;font-size:12px;line-height:20px}
+.paste .res small{color:var(--Text2)}
+.paste .b{top:168px;width:64px;height:28px;border-radius:4px;display:grid;place-items:center;font-size:12px;background:var(--Surface);border:1px solid var(--Border);border-bottom:var(--edgew) solid var(--Edge)}
+.paste .b.pri{background:var(--Accent);border-color:var(--Accent);color:var(--OnAccent)}
+.clip{position:relative;overflow:hidden;border-radius:6px;outline:1px solid rgba(255,255,255,.25)}
+.clip>.win{position:absolute}
+</style></head><body><h1>YY DECK 계절 테마 · 세부</h1><p class="lead">실제 크기의 1.25배. 8벌의 회의 알림, 우클릭 메뉴, [할일/점심/저녁] 세 상태(점심·저녁은 입력칸 포커스), 붙여넣기 창.</p><div class="z125" style="display:flex;flex-direction:column;gap:14px"><div class="drow" style="--Bg:#FAF0F3;--Card:#FFFFFF;--Surface:#FFFFFF;--List:#FDF7F9;--Menu:#FFFFFF;--Input:#FFFFFF;--InputLine:#9C8A90;--Border:#EEDDE3;--BorderStrong:#D8C1C9;--Edge:#E4CFD6;--Frame:#E2CCD3;--Text:#2A1F23;--Text2:#6B5860;--Text3:#9E8890;--Accent:#3B7A1E;--OnAccent:#FFFFFF;--Hover:#F8EBEF;--HoverBorder:#E2CAD2;--Press:#F2E1E7;--OnBg:#E5F2DA;--OnBorder:#A6CB8A;--OnText:#2C5C13;--RowSel:#EAF4E1;--Track:#EEDDE3;--Thumb:#FFFFFF;--Sun:#C2185B;--Danger:#B42318;--Overdue:#C2410C;--Icon:#5E4C53;--DinnerBg:#EEE8FB;--DinnerBorder:#BBAEE8;--DinnerText:#4B3AA0;--TodoBg:#E0D5D9;--TodoBorder:#B49FA7;--TodoText:#2A1F23;--edgew:2px">
+<div class="lab">봄 · 벚꽃<small>밝음 · 라이트 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#221B1E;--Card:#2A2125;--Surface:#312729;--List:#251D21;--Menu:#2E2528;--Input:#1D171A;--InputLine:#66575D;--Border:#3E3236;--BorderStrong:#54454A;--Edge:#3E3236;--Frame:#45383C;--Text:#F7EEF1;--Text2:#BBA8AF;--Text3:#85727A;--Accent:#9BD77B;--OnAccent:#13300A;--Hover:#3A2F33;--HoverBorder:#4E4145;--Press:#261F22;--OnBg:#233A1C;--OnBorder:#4A7A37;--OnText:#CFF0BC;--RowSel:#2E3F28;--Track:#4E4145;--Thumb:#221B1E;--Sun:#FF9CBB;--Danger:#FF9B8F;--Overdue:#FFB066;--Icon:#D6C7CC;--DinnerBg:#2F2545;--DinnerBorder:#5E4D8C;--DinnerText:#DCD0FF;--TodoBg:#463B3F;--TodoBorder:#6F6166;--TodoText:#F7EEF1;--edgew:1px">
+<div class="lab">봄 · 밤벚꽃<small>어두움 · 다크 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#EDF5FA;--Card:#FFFFFF;--Surface:#FFFFFF;--List:#F6FAFC;--Menu:#FFFFFF;--Input:#FFFFFF;--InputLine:#7F949E;--Border:#D4E4EC;--BorderStrong:#B4CBD6;--Edge:#C2D7E1;--Frame:#C7DBE4;--Text:#10242E;--Text2:#4A6370;--Text3:#7C929D;--Accent:#00766E;--OnAccent:#FFFFFF;--Hover:#E4EFF5;--HoverBorder:#C2D7E1;--Press:#DAE8EF;--OnBg:#DDF2EF;--OnBorder:#86CCC4;--OnText:#00574F;--RowSel:#DDF2EF;--Track:#D4E4EC;--Thumb:#FFFFFF;--Sun:#C0264B;--Danger:#B42318;--Overdue:#B45309;--Icon:#3E5661;--DinnerBg:#ECE8FB;--DinnerBorder:#B7ACE6;--DinnerText:#47379C;--TodoBg:#D3D6D8;--TodoBorder:#9EA6AB;--TodoText:#10242E;--edgew:2px">
+<div class="lab">여름 · 하늘<small>밝음 · 라이트 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#13212A;--Card:#182A35;--Surface:#1E323E;--List:#15252F;--Menu:#1C2F3A;--Input:#0F1B23;--InputLine:#4E6673;--Border:#284050;--BorderStrong:#3A5566;--Edge:#284050;--Frame:#2C4654;--Text:#EDF6FA;--Text2:#A0B7C2;--Text3:#6A8592;--Accent:#5FD4C9;--OnAccent:#003330;--Hover:#24404E;--HoverBorder:#335363;--Press:#16262F;--OnBg:#123D3B;--OnBorder:#2C7470;--OnText:#C2F2EC;--RowSel:#1E4545;--Track:#335363;--Thumb:#13212A;--Sun:#FF9B8F;--Danger:#FF9B8F;--Overdue:#F6B85E;--Icon:#C3D6DE;--DinnerBg:#2A2647;--DinnerBorder:#55508F;--DinnerText:#D8D3FF;--TodoBg:#38434A;--TodoBorder:#687278;--TodoText:#EDF6FA;--edgew:1px">
+<div class="lab">여름 · 밤바다<small>어두움 · 다크 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#E8DECD;--Card:#F6F0E5;--Surface:#FBF7F0;--List:#F1EADE;--Menu:#FBF7F0;--Input:#FDFAF4;--InputLine:#8C7B66;--Border:#D9CCB8;--BorderStrong:#BFAE95;--Edge:#C9B89F;--Frame:#CBBCA4;--Text:#2B2118;--Text2:#5F4F3A;--Text3:#8A7860;--Accent:#A63F0C;--OnAccent:#FFFFFF;--Hover:#F0E6D6;--HoverBorder:#CBBBA2;--Press:#E6DAC6;--OnBg:#F8DEC9;--OnBorder:#DFA47B;--OnText:#873308;--RowSel:#F6DCC6;--Track:#D9CCB8;--Thumb:#FBF7F0;--Sun:#A3195B;--Danger:#B42318;--Overdue:#6D3FA6;--Icon:#5A4A36;--DinnerBg:#E9E2F4;--DinnerBorder:#B6A6DA;--DinnerText:#4A3790;--TodoBg:#D5C7B0;--TodoBorder:#A9967B;--TodoText:#2B2118;--edgew:2px">
+<div class="lab">가을 · 단풍<small>밝음 · 라이트 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#211B16;--Card:#29221B;--Surface:#30281F;--List:#241E18;--Menu:#2C251E;--Input:#1B1612;--InputLine:#66594A;--Border:#3D3328;--BorderStrong:#52463A;--Edge:#3D3328;--Frame:#443A2E;--Text:#F5EEE5;--Text2:#BCAE9C;--Text3:#877968;--Accent:#F2955C;--OnAccent:#3A1603;--Hover:#3A3127;--HoverBorder:#4E4336;--Press:#241E18;--OnBg:#43260F;--OnBorder:#8A4F25;--OnText:#FFD8BD;--RowSel:#47301E;--Track:#4E4336;--Thumb:#211B16;--Sun:#FF9FBF;--Danger:#FF9B8F;--Overdue:#C7A6FF;--Icon:#D8CBBB;--DinnerBg:#2E2540;--DinnerBorder:#5D4D85;--DinnerText:#DDD0FF;--TodoBg:#463C31;--TodoBorder:#706354;--TodoText:#F5EEE5;--edgew:1px">
+<div class="lab">가을 · 모닥불<small>어두움 · 다크 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#F5F8FB;--Card:#FFFFFF;--Surface:#FFFFFF;--List:#F8FAFC;--Menu:#FFFFFF;--Input:#FFFFFF;--InputLine:#7F8A96;--Border:#DDE4EB;--BorderStrong:#C2CCD6;--Edge:#CED7E0;--Frame:#CFD8E1;--Text:#141C26;--Text2:#525D69;--Text3:#87919C;--Accent:#1E6B3C;--OnAccent:#FFFFFF;--Hover:#EEF3F7;--HoverBorder:#CED7E0;--Press:#E6ECF2;--OnBg:#E1F1E6;--OnBorder:#96C9A6;--OnText:#17532E;--RowSel:#E1F1E6;--Track:#DDE4EB;--Thumb:#FFFFFF;--Sun:#C41E3A;--Danger:#B42318;--Overdue:#A86A00;--Icon:#46505B;--DinnerBg:#ECE8FA;--DinnerBorder:#B8AEE6;--DinnerText:#47389A;--TodoBg:#D6D6D4;--TodoBorder:#A3A3A0;--TodoText:#141C26;--edgew:2px">
+<div class="lab">겨울 · 눈 내린 아침<small>밝음 · 라이트 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div><div class="drow" style="--Bg:#111A2C;--Card:#172238;--Surface:#1D2A42;--List:#142036;--Menu:#1B273E;--Input:#0D1524;--InputLine:#4D5D78;--Border:#283754;--BorderStrong:#3A4A68;--Edge:#283754;--Frame:#2C3C5A;--Text:#EEF2F8;--Text2:#A5B1C6;--Text3:#6F7E99;--Accent:#6CCB8C;--OnAccent:#062A14;--Hover:#24324D;--HoverBorder:#36466A;--Press:#151F33;--OnBg:#163A2A;--OnBorder:#2F7550;--OnText:#C4F0D3;--RowSel:#1E3B33;--Track:#36466A;--Thumb:#111A2C;--Sun:#FF8F8F;--Danger:#FF9B8F;--Overdue:#F2C14E;--Icon:#C5CFDF;--DinnerBg:#2A2550;--DinnerBorder:#57509A;--DinnerText:#DAD4FF;--TodoBg:#33415A;--TodoBorder:#5D6B85;--TodoText:#EEF2F8;--edgew:1px">
+<div class="lab">겨울 · 성탄 밤<small>어두움 · 다크 판정</small></div>
+<div class="dcol"><div class="dcap">회의 알림(시작 전)</div><div class="alert"><div class="a1">회의 알림</div><div class="a2">14:00 주간 회의</div><div class="a3">20분 뒤 시작</div><div class="a4">알림창을 클릭하면 닫힙니다</div></div></div>
+<div class="dcol"><div class="dcap">우클릭 메뉴(호버 1개, "장식 표시" 제안 항목)</div><div class="menu"><div class="mi">설정 다시 불러오기</div><div class="mi hover">설정 파일 열기</div><div class="mi"><span class="ck">&#xE73E;</span>장식 표시</div><div class="sep"></div><div class="mi danger">종료</div></div></div>
+<div class="dcol"><div class="dcap">[할일/점심/저녁] 세 상태</div><div class="states"><div class="srow"><div class="tb todo" style="left:7px;top:7px;width:44px">할일</div><div class="in" style="left:57px;top:7px;width:174px">새 할 일 입력</div></div><div class="srow"><div class="tb lunch" style="left:7px;top:7px;width:44px">점심</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>점심 약속 상대</div></div><div class="srow"><div class="tb dinner" style="left:7px;top:7px;width:44px">저녁</div><div class="in focus" style="left:57px;top:7px;width:174px"><i class="cur"></i>저녁 약속 상대</div></div></div></div>
+<div class="dcol"><div class="dcap">붙여넣기 창</div><div class="paste"><div class="pt">회의 내용 붙여넣기</div><div class="px gl">&#xE8BB;</div><div class="ta">[회의 참석 요청 알림]MPIS 회의 (2026-10-02[금] 14:00) 702-1<i class="cur" style="display:inline-block;width:1px;height:13px;background:var(--Text)"></i></div><div class="res">→ 10월 2일(금) 14:00 MPIS 회의 (702-1호) <small>(선택한 날짜)</small></div><div class="b pri" style="left:212px">저장</div><div class="b" style="left:284px">취소</div></div></div>
+</div></div></body></html>
